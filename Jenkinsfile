@@ -1,6 +1,14 @@
 pipeline {
     agent any
 
+    parameters {
+        string(
+            name: 'TAG',
+            defaultValue: '@login',
+            description: 'Enter Playwright tag (e.g. @smoke, @regression, @myinfo)'
+        )
+    }
+
     stages {
 
         stage('Checkout') {
@@ -23,8 +31,14 @@ pipeline {
 
         stage('Run Tests') {
             steps {
-                bat 'npx playwright test'
+                bat "npx playwright test --grep \"${params.TAG}\""
             }
+        }
+    }
+
+    post {
+        always {
+            archiveArtifacts artifacts: 'playwright-report/**/*', allowEmptyArchive: true
         }
     }
 }
