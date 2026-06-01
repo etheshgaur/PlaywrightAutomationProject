@@ -1,0 +1,3 @@
+{"cucumberautocomplete.steps": [
+  "tests/UI-Test/steps/**.steps.ts"
+]}
